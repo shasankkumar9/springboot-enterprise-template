@@ -56,6 +56,23 @@ class JwtAuthenticationIntegrationTests {
     }
 
     @Test
+    void loginReturnsBadRequestForInvalidPayload() throws Exception {
+        String invalidRequest = """
+                {
+                  "username": "",
+                  "password": ""
+                }
+                """;
+
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(invalidRequest))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Validation failed"))
+                .andExpect(jsonPath("$.errors").isArray());
+    }
+
+    @Test
     void protectedEndpointReturnsUnauthorizedWithoutToken() throws Exception {
         mockMvc.perform(get("/api/secure/ping"))
                 .andExpect(status().isUnauthorized());
