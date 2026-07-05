@@ -12,6 +12,7 @@ The repository starts small on purpose: basic application bootstrap, PostgreSQL 
 - Spring Web MVC
 - Spring Data JPA
 - Spring Security
+- Swagger / OpenAPI (SpringDoc)
 - Flyway
 - PostgreSQL
 - Maven
@@ -74,6 +75,8 @@ Default endpoints:
 - Info: `http://localhost:8080/actuator/info`
 - Login (public): `POST http://localhost:8080/api/auth/login`
 - Protected sample: `GET http://localhost:8080/api/secure/ping`
+- Swagger UI (public): `http://localhost:8080/swagger-ui/index.html`
+- OpenAPI JSON (public): `http://localhost:8080/v3/api-docs`
 
 ## Notes
 
@@ -81,6 +84,7 @@ Default endpoints:
 - Database credentials come from environment variables
 - Database migrations run from `src/main/resources/db/migration`
 - JWT-based bearer authentication is enabled for non-public endpoints
+- Swagger UI and OpenAPI docs are public for local API exploration
 - Only `health` and `info` actuator endpoints are exposed
 - The `info` endpoint includes build metadata from the Maven build
 - Graceful shutdown is enabled for cleaner container stops
