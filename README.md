@@ -75,6 +75,11 @@ Default endpoints:
 - Info: `http://localhost:8080/actuator/info`
 - Login (public): `POST http://localhost:8080/api/auth/login`
 - Protected sample: `GET http://localhost:8080/api/secure/ping`
+- Employees list: `GET http://localhost:8080/api/employees`
+- Employees create: `POST http://localhost:8080/api/employees`
+- Employees by id: `GET http://localhost:8080/api/employees/{id}`
+- Employees update: `PUT http://localhost:8080/api/employees/{id}`
+- Employees delete: `DELETE http://localhost:8080/api/employees/{id}`
 - Swagger UI (public): `http://localhost:8080/swagger-ui/index.html`
 - OpenAPI JSON (public): `http://localhost:8080/v3/api-docs`
 

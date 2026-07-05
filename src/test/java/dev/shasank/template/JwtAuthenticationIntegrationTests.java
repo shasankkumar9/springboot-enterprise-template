@@ -19,6 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         webEnvironment = SpringBootTest.WebEnvironment.MOCK,
         properties = {
                 "spring.autoconfigure.exclude=org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration",
+                "spring.main.lazy-initialization=true",
                 "security.auth.username=test-user",
                 "security.auth.password=test-password",
                 "security.jwt.secret=abcdefghijklmnopqrstuvwxyz123456",
