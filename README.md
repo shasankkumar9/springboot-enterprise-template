@@ -11,6 +11,7 @@ The repository starts small on purpose: basic application bootstrap, PostgreSQL 
 - Spring Framework 7
 - Spring Web MVC
 - Spring Data JPA
+- Flyway
 - PostgreSQL
 - Maven
 - Docker
@@ -71,7 +72,11 @@ Default endpoints:
 
 - Configuration lives in `application.yml`
 - Database credentials come from environment variables
+- Database migrations run from `src/main/resources/db/migration`
 - Only `health` and `info` actuator endpoints are exposed
+- The `info` endpoint includes build metadata from the Maven build
+- Graceful shutdown is enabled for cleaner container stops
+- JPA Open Session in View is disabled by default
 - The project stays intentionally lean until real application code lands
 
 ## License
