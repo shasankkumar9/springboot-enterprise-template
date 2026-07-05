@@ -5,11 +5,16 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 20000
   flyway:
     locations: classpath:db/migration
     validate-migration-naming: true
   jpa:
     open-in-view: false
+    hibernate:
+      ddl-auto: validate
   lifecycle:
     timeout-per-shutdown-phase: 20s
 
