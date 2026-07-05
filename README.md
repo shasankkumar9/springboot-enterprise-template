@@ -1,100 +1,131 @@
-# springboot-enterprise-template
+# Spring Boot Enterprise Template
 
-Personal Spring Boot starter for backend services.
+## Project Overview
 
-The repository starts small on purpose: basic application bootstrap, PostgreSQL configuration, Actuator, Docker support, and a place for Flyway-style migrations. Packages like `config`, `controller`, `dto`, `entity`, `exception`, `repository`, `security`, `service`, and `util` are intended to be added when code actually needs them, not kept around as empty scaffolding.
+`springboot-enterprise-template` is a reusable backend starter kit for Spring Boot services. It includes a practical baseline for authentication, API documentation, operational health endpoints, and database migration support.
 
-## Stack
+## Features
+
+- JWT authentication with stateless security configuration
+- Account CRUD module with validation and consistent API responses
+- Global exception handling with RFC 7807 `ProblemDetail`
+- Flyway database migrations for schema versioning
+- Swagger/OpenAPI documentation with bearer auth support
+- Actuator health and info endpoints with readiness/liveness probes
+- Docker and Docker Compose setup for local development
+
+## Technology Stack
 
 - Java 25
-- Spring Boot 4
-- Spring Framework 7
-- Spring Web MVC
-- Spring Data JPA
-- Spring Security
-- Swagger / OpenAPI (SpringDoc)
-- Flyway
+- Spring Boot 4.x / Spring Framework 7
+- Spring Web MVC, Spring Security, Spring Data JPA
 - PostgreSQL
+- Flyway
+- SpringDoc OpenAPI
 - Maven
 - Docker
 
-## Current structure
+## Architecture
+
+The project uses a layered structure:
+
+- `controller`: HTTP API endpoints
+- `dto`: request/response payload models
+- `service`: application use-case logic
+- `repository`: JPA data access
+- `entity`: persistence model
+- `security`: JWT and security configuration
+- `exception`: centralized error handling
+- `config`: framework-level configuration
+
+## Folder Structure
 
 ```text
-src/
-├── main/
-│   ├── java/
-│   │   └── dev/shasank/template/
-│   │       └── SpringbootEnterpriseTemplateApplication.java
-│   └── resources/
-│       ├── application.yml
-│       └── db/
-│           └── migration/
-└── test/
-    └── java/
-        └── dev/shasank/template/
-            └── SpringbootEnterpriseTemplateApplicationTests.java
+src/main/java/dev/shasank/template/
+├── config/
+├── controller/
+├── dto/
+├── entity/
+├── exception/
+├── repository/
+├── security/
+├── service/
+└── SpringbootEnterpriseTemplateApplication.java
+
+src/main/resources/
+├── application.yml
+└── db/migration/
 ```
 
-## Local development
+## Authentication Flow
 
-Copy the example environment file if you want local defaults to work unchanged:
+1. Client posts credentials to `POST /api/auth/login`
+2. Server validates credentials and returns a JWT token
+3. Client sends `Authorization: Bearer <token>` for protected endpoints
+4. JWT filter validates token and sets Spring Security context
 
-```powershell
-Copy-Item .env.example .env
-```
+Public endpoints:
 
-The application expects these variables:
+- `POST /api/auth/login`
+- `GET /api/health`
+- `GET /api/version`
+- `GET /actuator/health`
+- `GET /actuator/info`
+- Swagger/OpenAPI endpoints
+
+## Database
+
+PostgreSQL is configured through environment variables in `application.yml`:
 
 - `DB_URL`
 - `DB_USERNAME`
 - `DB_PASSWORD`
-- `SECURITY_AUTH_USERNAME`
-- `SECURITY_AUTH_PASSWORD`
-- `JWT_SECRET`
-- `JWT_EXPIRATION_MS`
 
-Run the app with Maven:
+## Flyway
 
-```powershell
-.\mvnw.cmd spring-boot:run
-```
+Flyway migrations are located in `src/main/resources/db/migration`.
+
+Current baseline migration:
+
+- `V1__create_accounts_table.sql`
+
+## Swagger
+
+- UI: `http://localhost:8080/swagger-ui/index.html`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
 
 ## Docker
 
-Start the application and PostgreSQL together:
+The repository includes:
+
+- `Dockerfile` for the Spring Boot application
+- `docker-compose.yml` for app + PostgreSQL
+
+## Running Locally
+
+```powershell
+Copy-Item .env.example .env
+.\mvnw.cmd spring-boot:run
+```
+
+Optional Docker run:
 
 ```powershell
 docker compose up --build
 ```
 
-Default endpoints:
+## Future Roadmap
 
-- App: `http://localhost:8080`
-- Health: `http://localhost:8080/actuator/health`
-- Info: `http://localhost:8080/actuator/info`
-- Login (public): `POST http://localhost:8080/api/auth/login`
-- Protected sample: `GET http://localhost:8080/api/secure/ping`
-- Employees list: `GET http://localhost:8080/api/employees`
-- Employees create: `POST http://localhost:8080/api/employees`
-- Employees by id: `GET http://localhost:8080/api/employees/{id}`
-- Employees update: `PUT http://localhost:8080/api/employees/{id}`
-- Employees delete: `DELETE http://localhost:8080/api/employees/{id}`
-- Swagger UI (public): `http://localhost:8080/swagger-ui/index.html`
-- OpenAPI JSON (public): `http://localhost:8080/v3/api-docs`
+- Add refresh-token flow for JWT
+- Add role/permission authorization model
+- Add test coverage for Account module endpoints
+- Add CI pipeline with quality gates
 
-## Notes
+## Screenshots Placeholder
 
-- Configuration lives in `application.yml`
-- Database credentials come from environment variables
-- Database migrations run from `src/main/resources/db/migration`
-- JWT-based bearer authentication is enabled for non-public endpoints
-- Swagger UI and OpenAPI docs are public for local API exploration
-- Only `health` and `info` actuator endpoints are exposed
-- The `info` endpoint includes build metadata from the Maven build
-- Graceful shutdown is enabled for cleaner container stops
-- JPA Open Session in View is disabled by default
-- The project stays intentionally lean until real application code lands
+- Swagger UI screenshot
+- Login API response screenshot
+- Protected Account API screenshot
 
 ## License
 

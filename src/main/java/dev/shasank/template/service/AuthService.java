@@ -20,8 +20,8 @@ public class AuthService {
     }
 
     public LoginResponse login(LoginRequest request) {
-        if (request == null || isBlank(request.username()) || isBlank(request.password())) {
-            throw new IllegalArgumentException("Username and password are required");
+        if (request == null) {
+            throw new IllegalArgumentException("Login request is required");
         }
 
         Authentication authentication = authenticationManager.authenticate(
@@ -29,9 +29,5 @@ public class AuthService {
 
         String token = jwtService.generateToken(authentication.getName());
         return new LoginResponse(token, "Bearer", jwtService.getExpirationMillis());
-    }
-
-    private boolean isBlank(String value) {
-        return value == null || value.trim().isEmpty();
     }
 }

@@ -44,6 +44,8 @@ public class SecurityConfig {
                         "/actuator/health",
                         "/actuator/health/**",
                         "/actuator/info",
+                        "/api/health",
+                        "/api/version",
                         "/api/auth/login",
                         "/v3/api-docs/**",
                         "/swagger-ui/**",

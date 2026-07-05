@@ -1,9 +1,9 @@
 package dev.shasank.template.repository;
 
-import dev.shasank.template.entity.Employee;
+import dev.shasank.template.entity.Account;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface EmployeeRepository extends JpaRepository<Employee, Long> {
+public interface AccountRepository extends JpaRepository<Account, Long> {
 
     boolean existsByEmail(String email);
 

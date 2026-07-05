@@ -17,9 +17,9 @@ public class SwaggerConfig {
 
         return new OpenAPI()
                 .info(new Info()
-                        .title("Spring Boot Enterprise Template API")
-                        .version("v1")
-                        .description("API documentation for the starter template"))
+                        .title("Springboot Enterprise Template - Starter API")
+                        .version("1.0.0")
+                        .description("Production-oriented Spring Boot starter kit with JWT authentication, account APIs, and operational endpoints."))
                 .addSecurityItem(new SecurityRequirement().addList(bearerScheme))
                 .components(new Components()
                         .addSecuritySchemes(bearerScheme,

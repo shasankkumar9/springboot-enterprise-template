@@ -93,6 +93,25 @@ class JwtAuthenticationIntegrationTests {
     }
 
     @Test
+    void apiHealthIsPublic() throws Exception {
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.application").value("springboot-enterprise-template"))
+                .andExpect(jsonPath("$.version").value("1.0.0"));
+    }
+
+    @Test
+    void apiVersionIsPublic() throws Exception {
+        mockMvc.perform(get("/api/version"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.application").value("springboot-enterprise-template"))
+                .andExpect(jsonPath("$.version").value("1.0.0"))
+                .andExpect(jsonPath("$.java").value("25"))
+                .andExpect(jsonPath("$.springBoot").value("4.x"));
+    }
+
+    @Test
     void protectedEndpointReturnsOkWithValidToken() throws Exception {
         String token = loginAndExtractToken();
 
