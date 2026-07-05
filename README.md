@@ -11,6 +11,7 @@ The repository starts small on purpose: basic application bootstrap, PostgreSQL 
 - Spring Framework 7
 - Spring Web MVC
 - Spring Data JPA
+- Spring Security
 - Flyway
 - PostgreSQL
 - Maven
@@ -47,6 +48,10 @@ The application expects these variables:
 - `DB_URL`
 - `DB_USERNAME`
 - `DB_PASSWORD`
+- `SECURITY_AUTH_USERNAME`
+- `SECURITY_AUTH_PASSWORD`
+- `JWT_SECRET`
+- `JWT_EXPIRATION_MS`
 
 Run the app with Maven:
 
@@ -67,12 +72,15 @@ Default endpoints:
 - App: `http://localhost:8080`
 - Health: `http://localhost:8080/actuator/health`
 - Info: `http://localhost:8080/actuator/info`
+- Login (public): `POST http://localhost:8080/api/auth/login`
+- Protected sample: `GET http://localhost:8080/api/secure/ping`
 
 ## Notes
 
 - Configuration lives in `application.yml`
 - Database credentials come from environment variables
 - Database migrations run from `src/main/resources/db/migration`
+- JWT-based bearer authentication is enabled for non-public endpoints
 - Only `health` and `info` actuator endpoints are exposed
 - The `info` endpoint includes build metadata from the Maven build
 - Graceful shutdown is enabled for cleaner container stops

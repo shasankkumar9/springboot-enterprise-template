@@ -1,0 +1,101 @@
+package dev.shasank.template;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest(
+        webEnvironment = SpringBootTest.WebEnvironment.MOCK,
+        properties = {
+                "spring.autoconfigure.exclude=org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration",
+                "security.auth.username=test-user",
+                "security.auth.password=test-password",
+                "security.jwt.secret=abcdefghijklmnopqrstuvwxyz123456",
+                "security.jwt.expiration-ms=3600000"
+        }
+)
+@AutoConfigureMockMvc
+class JwtAuthenticationIntegrationTests {
+
+    private static final Pattern TOKEN_PATTERN = Pattern.compile("\"token\"\\s*:\\s*\"([^\"]+)\"");
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void loginReturnsJwtTokenForValidCredentials() throws Exception {
+        String loginRequest = """
+                {
+                  "username": "test-user",
+                  "password": "test-password"
+                }
+                """;
+
+        String response = mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(loginRequest))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.token").isNotEmpty())
+                .andExpect(jsonPath("$.tokenType").value("Bearer"))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        extractToken(response);
+    }
+
+    @Test
+    void protectedEndpointReturnsUnauthorizedWithoutToken() throws Exception {
+        mockMvc.perform(get("/api/secure/ping"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void protectedEndpointReturnsOkWithValidToken() throws Exception {
+        String token = loginAndExtractToken();
+
+        mockMvc.perform(get("/api/secure/ping")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("pong"));
+    }
+
+    private String loginAndExtractToken() throws Exception {
+        String loginRequest = """
+                {
+                  "username": "test-user",
+                  "password": "test-password"
+                }
+                """;
+
+        String response = mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(loginRequest))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        return extractToken(response);
+    }
+
+    private String extractToken(String responseBody) {
+        Matcher matcher = TOKEN_PATTERN.matcher(responseBody);
+        if (!matcher.find()) {
+            throw new IllegalStateException("Token not found in response");
+        }
+
+        return matcher.group(1);
+    }
+}
