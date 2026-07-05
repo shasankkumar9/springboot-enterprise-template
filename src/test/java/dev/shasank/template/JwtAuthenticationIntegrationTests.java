@@ -79,6 +79,19 @@ class JwtAuthenticationIntegrationTests {
     }
 
     @Test
+    void actuatorHealthIsPublic() throws Exception {
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
+
+    @Test
+    void actuatorInfoIsPublic() throws Exception {
+        mockMvc.perform(get("/actuator/info"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
     void protectedEndpointReturnsOkWithValidToken() throws Exception {
         String token = loginAndExtractToken();
 
